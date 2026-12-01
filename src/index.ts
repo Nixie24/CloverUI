@@ -1,0 +1,146 @@
+import type { App } from "vue";
+import {
+    QBadge,
+    QButton,
+    QCheckbox,
+    QCircularCloseButton,
+    QCollapse,
+    QCollapseItem,
+    QColorPicker,
+    QContextMenu,
+    QContextMenuItem,
+    QContextMenuSeparator,
+    QContextSubMenu,
+    QDatePicker,
+    QDialog,
+    QDivider,
+    QEmptyPage,
+    QEndlessList,
+    QGrayTip,
+    QInput,
+    QLikeButton,
+    QList,
+    QListItem,
+    QLoading,
+    QMenu,
+    QNotification,
+    QPopover,
+    QProgressCircle,
+    QProgressLine,
+    QRadio,
+    QScrollView,
+    QSearch,
+    QSelect,
+    QSwitch,
+    QTabs,
+    QTabsItem,
+    QTag,
+    QTextarea,
+    QToast,
+    QToastItem,
+    QTooltip,
+} from "./components";
+import { vTooltips } from "./directives/tooltips";
+
+export {
+    QBadge,
+    QButton,
+    QCheckbox,
+    QCircularCloseButton,
+    QCollapse,
+    QCollapseItem,
+    QColorPicker,
+    QContextMenu,
+    QContextMenuItem,
+    QContextMenuSeparator,
+    QContextSubMenu,
+    QDatePicker,
+    QDialog,
+    QDivider,
+    QEmptyPage,
+    QEndlessList,
+    QGrayTip,
+    QInput,
+    QLikeButton,
+    QList,
+    QListItem,
+    QLoading,
+    QMenu,
+    QNotification,
+    QPopover,
+    QProgressCircle,
+    QProgressLine,
+    QRadio,
+    QScrollView,
+    QSearch,
+    QSelect,
+    QSwitch,
+    QTabs,
+    QTabsItem,
+    QTag,
+    QTextarea,
+    QToast,
+    QToastItem,
+    QTooltip,
+};
+
+export type { ContextMenuInstance, MenuEmitter } from "./components/context-menu";
+export { createDialog } from "./components/dialog";
+
+export type { DialogInstance, DialogOptions } from "./components/dialog";
+
+export type { SelectOption } from "./components/QSelect.vue";
+export type { TabsContext } from "./components/tabs";
+export { vTooltips } from "./directives/tooltips";
+export type { TooltipsParams } from "./directives/tooltips";
+
+const components = {
+    QBadge,
+    QButton,
+    QCheckbox,
+    QCircularCloseButton,
+    QCollapse,
+    QCollapseItem,
+    QColorPicker,
+    QContextMenu,
+    QContextMenuItem,
+    QContextMenuSeparator,
+    QContextSubMenu,
+    QDatePicker,
+    QDialog,
+    QDivider,
+    QEmptyPage,
+    QEndlessList,
+    QGrayTip,
+    QInput,
+    QLikeButton,
+    QList,
+    QListItem,
+    QLoading,
+    QMenu,
+    QNotification,
+    QPopover,
+    QProgressCircle,
+    QProgressLine,
+    QRadio,
+    QScrollView,
+    QSearch,
+    QSelect,
+    QSwitch,
+    QTabs,
+    QTabsItem,
+    QTag,
+    QTextarea,
+    QToast,
+    QToastItem,
+    QTooltip,
+};
+
+export default {
+    install(app: App) {
+        for (const [name, component] of Object.entries(components)) {
+            app.component(name, component);
+        }
+        app.directive("tooltips", vTooltips);
+    },
+};

@@ -1,0 +1,41 @@
+# dev/build outputs
+dist/
+.vite/
+.vite-inspect/
+
+# Node dependencies
+node_modules/
+.pnpm-store/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+Thumbs.db
+.fleet
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# TypeScript / ESLint
+.eslintcache
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# QQNT 反编译参考产物，约 72 MB，仅本地只读使用，不入库
+reference/decompiled/

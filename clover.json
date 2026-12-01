@@ -1,0 +1,8 @@
+{
+    "author": "Nix24",
+    "description": "CloverNT UI 组件库预览\n除非你是开发者，我们不建议你在 CloverNT 中使用该插件",
+    "name": "CloverUI",
+    "rendererEntry": "dist/renderer.js",
+    "type": "js",
+    "version": "0.0.0"
+}

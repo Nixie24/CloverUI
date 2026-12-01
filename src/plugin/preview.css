@@ -1,0 +1,187 @@
+.clui-page-host {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.clui-page {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 2px 0 24px;
+    font-size: 13px;
+    color: var(--text_primary);
+}
+
+.clui-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.clui-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.clui-section__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.clui-section__desc {
+    font-size: 12px;
+    color: var(--text_secondary);
+}
+
+.clui-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--bg_bottom_standard, rgba(127, 127, 127, 0.06));
+}
+
+.clui-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.clui-grid {
+    display: grid;
+    /* min() 让单列宽度可以缩到容器以内，避免 200px 固定最小轨道把页面撑出横向滚动 */
+    grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+    gap: 14px 18px;
+    align-items: start;
+    min-width: 0;
+}
+
+.clui-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.clui-field__label {
+    font-size: 12px;
+    color: var(--text_secondary);
+}
+
+.clui-badge-anchor {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--bg_top_standard, rgba(127, 127, 127, 0.12));
+    font-size: 12px;
+}
+
+/* QTabs 的 80vw 是 QQ 全宽页面下的默认值，这里换成跟随卡片宽度，否则会把设置页撑出横向溢出 */
+.clui-page .clui-card .q-tabs {
+    width: 100%;
+}
+
+.clui-tab-body {
+    min-height: 88px;
+    font-size: 13px;
+    color: var(--text_secondary);
+}
+
+.clui-endless {
+    height: 180px;
+}
+
+.clui-endless__item {
+    border-bottom: 1px solid var(--border_light);
+    font-size: 13px;
+    padding: 10px 4px;
+}
+
+.clui-popover-anchor {
+    display: inline-block;
+    /* 在 flex 列里不被拉伸，CSS anchor 的 right 才会贴住按钮 */
+    align-self: flex-start;
+}
+
+.clui-popover-body {
+    border-radius: 8px;
+    background: var(--bg_top_light);
+    box-shadow: var(--shadow_bg_middle_secondary);
+    font-size: 13px;
+    padding: 12px 14px;
+}
+
+.clui-scrollview {
+    height: 160px;
+}
+
+.clui-scrollview .q-scroll-view {
+    height: 100%;
+}
+
+.clui-scrollview__item {
+    border-bottom: 1px solid var(--border_light);
+    font-size: 13px;
+    padding: 8px 4px;
+}
+
+/* 图标墙固定高度，滚动交给 QScrollView */
+.clui-icon-wall {
+    height: 360px;
+}
+
+.clui-icon-wall .q-scroll-view {
+    height: 100%;
+}
+
+.clui-icon-wall__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 4px;
+    padding: 4px 8px 4px 2px;
+}
+
+.clui-icon-wall__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border-radius: 6px;
+    color: var(--text_primary);
+    cursor: default;
+}
+
+.clui-icon-wall__cell:hover {
+    background: var(--bg_top_standard, rgba(127, 127, 127, 0.12));
+}
+
+.clui-dialogbox-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.clui-dialogbox-demo__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    border-radius: 8px;
+    background: var(--bg_top_light);
+    box-shadow: var(--shadow_bg_middle_secondary);
+    font-size: 13px;
+}
