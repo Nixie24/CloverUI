@@ -22,6 +22,8 @@
     "scripts": {
         "build": "vite build && vite build --config vite.config.plugin.ts && vue-tsc -p tsconfig.build.json --emitDeclarationOnly",
         "build:plugin": "vite build --config vite.config.plugin.ts",
+        "plugin:build": "pnpm build && pnpm plugin:pack",
+        "plugin:pack": "jiti scripts/package.ts",
         "typecheck": "vue-tsc --noEmit",
         "lint": "eslint ."
     },
