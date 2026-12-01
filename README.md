@@ -52,6 +52,8 @@ CloverNT/ui
 │       ├── PreviewApp.vue   组件预览页面
 │       └── preview.css      预览页布局样式，构建时以 ?inline 注入
 │
+├── scripts
+│   └── package.ts           生成插件 zip，只收录 manifest 声明的运行时文件
 ├── dist
 ├── vite.config.ts           库构建
 ├── vite.config.plugin.ts    插件构建
@@ -61,6 +63,8 @@ CloverNT/ui
 ```
 
 验证命令：`pnpm typecheck`、`pnpm lint`、`pnpm build`。
+
+发布插件跑 `pnpm plugin:build`（等价于 `pnpm build` + `pnpm plugin:pack`），生成 `dist/CloverUI-<version>.zip`。已经构建过时可以只跑 `pnpm plugin:pack`。压缩包顶层是 `CloverUI/` 目录，直接解压到 CloverNT 的插件目录即可。
 
 ## 作为 CloverNT 插件
 
