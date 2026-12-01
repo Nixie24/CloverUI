@@ -1,0 +1,54 @@
+name: Package Plugin
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.15.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Package
+        run: pnpm plugin:pack
+
+      - name: Read version
+        id: version
+        run: |
+          version=$(jq -r '.version // "0.0.0"' clover.json)
+          echo "value=${version//[^A-Za-z0-9._-]/_}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload plugin archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: CloverUI-${{ steps.version.outputs.value }}
+          path: dist/CloverUI-*.zip
+          if-no-files-found: error
+          retention-days: 30
